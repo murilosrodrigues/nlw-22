@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cliptmaker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/feather.min.js"></script>
+  <script src="https://upload-widget.cloudinary.com/latest/global/all.js"></script>
+  <style>
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, rgba(148, 163, 184, 0.18), transparent 28%),
+        radial-gradient(circle at 100% 0, rgba(14, 165, 233, 0.12), transparent 24%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .soft-shadow {
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .soft-shadow-hover:hover {
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+  <div class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-sky-200/60 to-transparent"></div>
+    <header class="mx-auto max-w-7xl px-6 py-6">
+      <nav class="glass-card flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4 shadow-sm shadow-slate-200/80 backdrop-blur-md transition-all duration-300">
+        <a href="#home" class="flex items-center gap-3 text-slate-900 no-underline">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/10">
+            <i data-feather="play"></i>
+          </span>
+          <div>
+            <p class="text-sm font-semibold tracking-tight">Cliptmaker</p>
+            <p class="text-xs text-slate-500">Viral video studio</p>
+          </div>
+        </a>
+        <div class="flex items-center gap-4 text-sm text-slate-600">
+          <a href="#features" class="transition hover:text-slate-900">Recursos</a>
+          <a href="#features" class="transition hover:text-slate-900">Estúdio</a>
+          <a href="#status-card" class="rounded-full bg-slate-900 px-4 py-2 text-white transition hover:scale-[1.02]">Começar</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home" class="mx-auto max-w-7xl px-6 py-24">
+      <section class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+        <div class="space-y-8" data-animate>
+          <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700 shadow-sm">
+            <i data-feather="sparkles" class="h-4 w-4"></i>
+            Novo fluxo de edição com AI para vídeos virais
+          </div>
+          <div class="space-y-6">
+            <h1 class="max-w-3xl text-5xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+              Transforme vídeos longos em momentos virais com precisão e estilo.
+            </h1>
+            <p class="max-w-2xl text-lg leading-8 text-slate-500">
+              Capture o melhor trecho do vídeo automaticamente, visualize em tempo real e controle tudo com uma experiência fluida, moderna e responsiva.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <button id="upload_widget" class="inline-flex items-center justify-center gap-2 rounded-3xl bg-slate-900 px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:scale-[1.02] hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-300">
+              <i data-feather="upload"></i>
+              Enviar vídeo
+            </button>
+            <a href="#status-card" class="inline-flex items-center justify-center rounded-3xl border border-slate-200 bg-white px-7 py-4 text-sm font-semibold text-slate-900 transition duration-300 hover:scale-[1.02] hover:border-slate-300">
+              Ver status do processamento
+            </a>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm transition hover:shadow-xl hover:scale-[1.02]">
+              <p class="text-sm font-semibold text-slate-900">Modo API nativo</p>
+              <p class="mt-2 text-sm text-slate-500">Digite sua chave e envie qualquer vídeo sem sair da interface.</p>
+            </div>
+            <div class="rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm transition hover:shadow-xl hover:scale-[1.02]">
+              <p class="text-sm font-semibold text-slate-900">Preview inteligente</p>
+              <p class="mt-2 text-sm text-slate-500">Mostre o clipe viral, com controle e feedback direto no player.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="status-card" class="glass-card rounded-[2rem] p-6 shadow-sm soft-shadow-hover transition duration-500" data-animate>
+          <div class="space-y-6">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">Dashboard</p>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900">Controle total do upload</h2>
+              </div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-sky-100 text-sky-600">
+                <i data-feather="video"></i>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <label class="block text-sm font-semibold text-slate-700">Chave API</label>
+              <input id="api_key" type="text" placeholder="sk-xxxxx" class="w-full rounded-3xl border border-slate-200 bg-white/90 px-4 py-4 text-slate-900 shadow-sm outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-200" />
+              <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+                <p class="font-semibold text-slate-900">Status</p>
+                <p id="status" class="mt-2 min-h-[3rem] text-sm text-slate-600" aria-live="polite">Pronto para o próximo upload.</p>
+              </div>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-3xl bg-slate-900/95 px-4 py-4 text-white shadow-lg">
+                <p class="text-sm uppercase tracking-[0.24em] text-slate-300">Último evento</p>
+                <p id="last-event" class="mt-2 text-lg font-semibold">Aguardando ação</p>
+              </div>
+              <div class="rounded-3xl bg-slate-50 p-4 text-slate-700">
+                <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Tempo estimado</p>
+                <p id="eta" class="mt-2 text-lg font-semibold text-slate-900">45-90s</p>
+              </div>
+            </div>
+            <div class="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-950/95">
+              <video id="video" src="" controls class="h-72 w-full object-cover bg-black" poster="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"></video>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section id="features" class="mx-auto max-w-7xl px-6 py-28">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="space-y-6" data-animate>
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-slate-500">Bento Grid</p>
+        <h2 class="text-4xl font-bold tracking-tight text-slate-900">Arquitetura visual pensada para velocidade e clareza.</h2>
+        <p class="max-w-xl text-base leading-8 text-slate-500">Cada bloco do painel combina micro-interações, feedback instantâneo e camadas de profundidade que mantém o fluxo claro do primeiro toque até o preview final.</p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="glass-card rounded-[2rem] p-8 soft-shadow transition hover:shadow-xl hover:scale-[1.02]" data-animate>
+          <i data-feather="zap" class="mb-4 h-10 w-10 text-sky-500"></i>
+          <h3 class="text-xl font-semibold text-slate-900">Processamento rápido</h3>
+          <p class="mt-3 text-slate-500">Upload + análise AI combinados para destacar o melhor momento em segundos.</p>
+        </div>
+        <div class="glass-card rounded-[2rem] p-8 soft-shadow transition hover:shadow-xl hover:scale-[1.02]" data-animate>
+          <i data-feather="layers" class="mb-4 h-10 w-10 text-indigo-500"></i>
+          <h3 class="text-xl font-semibold text-slate-900">Camadas inteligentes</h3>
+          <p class="mt-3 text-slate-500">Visualização, status e player mantém a experiência contínua em qualquer tamanho de tela.</p>
+        </div>
+        <div class="glass-card rounded-[2rem] p-8 soft-shadow transition hover:shadow-xl hover:scale-[1.02]" data-animate>
+          <i data-feather="shield" class="mb-4 h-10 w-10 text-emerald-500"></i>
+          <h3 class="text-xl font-semibold text-slate-900">Controle de API</h3>
+          <p class="mt-3 text-slate-500">Envie a sua chave, veja o status e mantenha o fluxo seguro e direto.</p>
+        </div>
+        <div class="glass-card rounded-[2rem] p-8 soft-shadow transition hover:shadow-xl hover:scale-[1.02]" data-animate>
+          <i data-feather="sunrise" class="mb-4 h-10 w-10 text-amber-500"></i>
+          <h3 class="text-xl font-semibold text-slate-900">Preview responsivo</h3>
+          <p class="mt-3 text-slate-500">O player se ajusta automaticamente do iPhone SE ao 4K sem comprometer a estética.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mx-auto max-w-7xl px-6 py-12 text-center text-slate-500">
+    <p>Cliptmaker • Experiência de edição gravada em cada camada.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace({ 'stroke-width': 2.2 });
+
+      const sections = document.querySelectorAll('[data-animate]');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              gsap.to(entry.target, {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: 'power3.out',
+                clearProps: 'all'
+              });
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      sections.forEach((section, index) => {
+        gsap.set(section, { opacity: 0, y: 40 });
+        observer.observe(section);
+      });
+    });
+  </script>
+
+  <script>
+    const el = {
+      status: document.getElementById('status'),
+      video: document.getElementById('video'),
+      button: document.getElementById('upload_widget'),
+      apikey: document.getElementById('api_key'),
+      lastEvent: document.getElementById('last-event'),
+      eta: document.getElementById('eta')
+    };
+
+    const config = {
+      cloudName: 'dxnc7gyiw',
+      uploadPreset: 'upload_nlw',
+      sources: ['local', 'url', 'camera'],
+      multiple: false,
+      defaultSource: 'local'
+    };
+
+    const app = {
+      transcriptionURL: '',
+      public_id: '',
+      setStatus(message, type = 'base') {
+        el.status.textContent = message;
+        el.status.className = type === 'error' ? 'text-sm text-rose-600' : 'text-sm text-slate-600';
+      },
+      setState(name, value) {
+        if (name === 'lastEvent') el.lastEvent.textContent = value;
+        if (name === 'eta') el.eta.textContent = value;
+      },
+      waitForTranscription: async () => {
+        const maxAttempt = 28;
+        const delay = 2000;
+        for (let attempt = 1; attempt <= maxAttempt; attempt += 1) {
+          const url = `https://res.cloudinary.com/${config.cloudName}/video/upload/v${Date.now()}/${app.public_id}.txt`;
+          try {
+            app.setState('lastEvent', `Buscando transcrição (${attempt}/${maxAttempt})`);
+            const response = await fetch(url);
+            if (response.ok) {
+              app.transcriptionURL = url;
+              return true;
+            }
+          } catch (error) {
+            console.warn('Tentativa falhou', error);
+          }
+          await new Promise((resolve) => setTimeout(resolve, delay));
+        }
+        return false;
+      },
+      getTranscription: async () => {
+        const response = await fetch(app.transcriptionURL);
+        return response.text();
+      },
+      getViralMoment: async () => {
+        const transcription = await app.getTranscription();
+        const model = 'gemini-3-flash-preview';
+        const endpointGemini = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+        const headers = {
+          'x-goog-api-key': el.apikey.value,
+          'Content-Type': 'application/json'
+        };
+        const prompt = `Role: You are a professional video editor specializing in viral content. Task: Analyze the transcription below and identify the most engaging, funny, or surprising segment. Constraints: 1. Duration: Minimum 30 seconds, Maximum 60 seconds. 2. Format: Return ONLY the start and end string for Cloudinary. Format: so_<start_seconds>,eo_<end_seconds> 3. Examples: "so_10,eo_20" or "so_12.5,eo_45.2" 4. CRITICAL: Do not use markdown, do not use quotes, do not explain. Return ONLY the raw string. Transcription: ${transcription}`;
+        const body = {
+          contents: [{ parts: [{ text: prompt }] }]
+        };
+        const maxAttempts = 3;
+        for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+          try {
+            const response = await fetch(endpointGemini, { method: 'POST', headers, body: JSON.stringify(body) });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+            return rawText.replace(/```/g, '').replace(/json/g, '').trim();
+          } catch (error) {
+            if (attempt === maxAttempts) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 1800));
+          }
+        }
+      }
+    };
+
+    const myWidget = cloudinary.createUploadWidget(config, async (error, result) => {
+      if (error) {
+        app.setStatus('Erro ao abrir o widget. Tente novamente.', 'error');
+        return;
+      }
+      if (result && result.event === 'success') {
+        app.public_id = result.info.public_id;
+        app.setStatus('Vídeo enviado. Aguardando processamento...', 'base');
+        app.setState('eta', '30-90s');
+        try {
+          const ready = await app.waitForTranscription();
+          if (!ready) throw new Error('Transcrição não encontrada');
+          app.setStatus('Transcrição encontrada. Solicitando momento viral...');
+          const viralMoment = await app.getViralMoment();
+          const viralUrl = `https://res.cloudinary.com/${config.cloudName}/video/upload/${viralMoment}/${app.public_id}.mp4`;
+          el.video.src = viralUrl;
+          app.setStatus('Preview pronto. Assista ao clipe viral abaixo.');
+          app.setState('lastEvent', 'Preview carregado');
+          gsap.from(el.video, { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' });
+        } catch (err) {
+          app.setStatus('Falha ao gerar o momento viral. Verifique sua chave API.', 'error');
+          app.setState('lastEvent', 'Erro de processamento');
+          console.error(err);
+        }
+      }
+    });
+
+    el.button.addEventListener('click', () => {
+      if (!el.apikey.value.trim()) {
+        app.setStatus('Insira sua chave API antes do upload.', 'error');
+        el.apikey.focus();
+        return;
+      }
+      app.setStatus('Abrindo painel de upload...', 'base');
+      myWidget.open();
+    });
+
+    el.apikey.addEventListener('input', () => {
+      localStorage.setItem('cliptmaker_api_key', el.apikey.value);
+    });
+
+    const savedKey = localStorage.getItem('cliptmaker_api_key');
+    if (savedKey) {
+      el.apikey.value = savedKey;
+    }
+  </script>
+</body>
+</html>
